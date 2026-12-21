@@ -1,39 +1,197 @@
+
 <!doctype html>
 <html lang="ur" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827"><title>Rayyan AI</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Rayyan AI</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0b1220;color:#f4f7fb;font-family:system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#f4f7fb;font-family:system-ui,sans-serif}
 .app{max-width:760px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:16px}
 header{display:flex;align-items:center;gap:12px;padding:10px 2px 18px;border-bottom:1px solid #263246}
 .logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#4f8cff,#8b5cf6);display:grid;place-items:center;font-size:22px}
-h1{font-size:21px;margin:0}.sub,.note{font-size:12px;color:#9eacc2}
+h1{font-size:21px;margin:0}
+.sub,.note{font-size:12px;color:#9eacc2}
 #chat{flex:1;display:flex;flex-direction:column;gap:12px;padding:18px 0}
-.bubble{max-width:90%;padding:12px 15px;border-radius:18px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
-.bot{background:#182438;align-self:flex-start;border-bottom-right-radius:5px}.user{background:#315fba;align-self:flex-end;border-bottom-left-radius:5px}
+.bubble{max-width:95%;padding:12px 15px;border-radius:18px;line-height:1.9;overflow-wrap:anywhere}
+.bot{background:#182438;align-self:flex-start;border-bottom-right-radius:5px}
+.user{background:#315fba;align-self:flex-end;border-bottom-left-radius:5px;white-space:pre-wrap}
+.bot h1,.bot h2,.bot h3{margin:12px 0 6px;line-height:1.5}
+.bot h1{font-size:22px}.bot h2{font-size:19px}.bot h3{font-size:17px}
+.bot p{margin:7px 0}
+.bot ul,.bot ol{padding-right:25px}
+.bot li{margin:4px 0}
+.bot blockquote{border-right:3px solid #709cff;margin:10px 0;padding:5px 12px;color:#c5d5ed}
+.bot code{direction:ltr;unicode-bidi:embed;background:#0b1220;padding:2px 6px;border-radius:5px;font-family:monospace}
+.bot pre{direction:ltr;text-align:left;white-space:pre;overflow-x:auto;background:#0b1220;padding:12px;border-radius:10px}
+.bot pre code{padding:0;background:none}
+.bot a{color:#72c7ff;text-decoration:underline}
 .controls{position:sticky;bottom:0;background:#0b1220;padding:12px 0 8px;border-top:1px solid #263246}
-.row{display:flex;gap:8px;margin-bottom:9px}input{min-width:0;flex:1;background:#182438;color:white;border:1px solid #34445e;border-radius:14px;padding:13px;font:inherit}
-button{border:0;border-radius:13px;padding:11px 14px;font:inherit;color:white;background:#315fba;cursor:pointer}button.secondary{background:#26364d}button:disabled{opacity:.5}
-.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}.note{line-height:1.7;margin-top:9px}
-</style></head><body><div class="app">
-<header><div class="logo">ر</div><div><h1>Rayyan AI</h1><div class="sub">تمہارا ذاتی اردو AI ساتھی</div></div></header>
-<main id="chat" aria-live="polite"><div class="bubble bot">السلام علیکم زہیب! میں Rayyan ہوں۔ اپنا سوال لکھو یا مائیک سے بولو۔</div></main>
-<section class="controls"><div class="row"><input id="message" placeholder="یہاں اردو میں لکھو..." autocomplete="off"><button id="send">بھیجو</button></div>
-<div class="actions"><button id="mic" class="secondary">🎙️ بولو</button><button id="voice" class="secondary">🔊 آواز آن</button><button id="clear" class="secondary">🧹 صاف</button></div>
-<div class="note">آواز کی دستیابی فون/براؤزر پر منحصر ہے۔ AI چلانے کے لیے اسے HTTPS والے سرور پر deploy کرنا ہوگا اور Gemini API key صرف سرور کے secret/environment variable میں رکھنی ہوگی۔</div>
-</section></div>
+.row{display:flex;gap:8px;margin-bottom:9px}
+input{min-width:0;flex:1;background:#182438;color:white;border:1px solid #34445e;border-radius:14px;padding:13px;font:inherit}
+button{border:0;border-radius:13px;padding:11px 14px;font:inherit;color:white;background:#315fba;cursor:pointer}
+button.secondary{background:#26364d}
+button:disabled{opacity:.5}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{flex:1}
+.note{line-height:1.7;margin-top:9px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div class="logo">ر</div>
+<div>
+<h1>Rayyan AI</h1>
+<div class="sub">تمہارا ذاتی اردو AI ساتھی</div>
+</div>
+</header>
+
+<main id="chat" aria-live="polite">
+<div class="bubble bot">السلام علیکم! میں Rayyan ہوں۔ اپنا سوال لکھو یا مائیک سے بولو۔</div>
+</main>
+
+<section class="controls">
+<div class="row">
+<input id="message" placeholder="یہاں اردو میں لکھو..." autocomplete="off">
+<button id="send">بھیجو</button>
+</div>
+<div class="actions">
+<button id="mic" class="secondary">🎙️ بولو</button>
+<button id="voice" class="secondary">🔊 آواز آن</button>
+<button id="clear" class="secondary">🧹 صاف</button>
+</div>
+<div class="note">آواز کی دستیابی فون اور براؤزر پر منحصر ہے۔ API key صرف سرور پر محفوظ رکھو۔</div>
+</section>
+</div>
+
 <script>
-const chat=document.querySelector('#chat'),input=document.querySelector('#message'),sendBtn=document.querySelector('#send');let history=[],voiceOn=true;
-function bubble(t,who){let d=document.createElement('div');d.className='bubble '+who;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
-function speak(t){if(!voiceOn||!window.speechSynthesis)return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ur-PK';u.pitch=.85;u.rate=.96;speechSynthesis.speak(u)}
-async function send(){let q=input.value.trim();if(!q)return;input.value='';bubble(q,'user');history.push({role:'user',content:q});sendBtn.disabled=true;let wait=bubble('جواب تیار کر رہا ہوں…','bot');
-try{let r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});let data=await r.json();if(!r.ok)throw Error(data.error||'سرور سے رابطہ نہیں ہوا');wait.textContent=data.reply;history.push({role:'assistant',content:data.reply}) ;speak(data.reply)}
-catch(e){wait.textContent='مسئلہ: '+e.message}
-finally{sendBtn.disabled=false;input.focus()}}
-sendBtn.onclick=send;input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
-document.querySelector('#voice').onclick=()=>{voiceOn=!voiceOn;document.querySelector('#voice').textContent=voiceOn?'🔊 آواز آن':'🔇 آواز بند';if(!voiceOn)speechSynthesis.cancel()};
-document.querySelector('#clear').onclick=()=>{history=[];chat.innerHTML='';bubble('گفتگو صاف کر دی گئی۔ نیا سوال پوچھو۔','bot')};
+const chat=document.querySelector('#chat');
+const input=document.querySelector('#message');
+const sendBtn=document.querySelector('#send');
+let history=[];
+let voiceOn=true;
+
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function formatMarkdown(text){
+ let s=escapeHTML(String(text||''));
+ const blocks=[];
+
+ s=s.replace(/```([a-zA-Z0-9_-]*)\n?([\s\S]*?)```/g,(m,lang,code)=>{
+  blocks.push('<pre><code>'+code.trim()+'</code></pre>');
+  return '\nBLOCK'+(blocks.length-1)+'END\n';
+ });
+
+ s=s.replace(/`([^`\n]+)`/g,'<code>$1</code>');
+ s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+ '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+ s=s.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+ s=s.replace(/__(.*?)__/g,'<strong>$1</strong>');
+ s=s.replace(/\*(.*?)\*/g,'<em>$1</em>');
+ s=s.replace(/^### (.*)$/gm,'<h3>$1</h3>');
+ s=s.replace(/^## (.*)$/gm,'<h2>$1</h2>');
+ s=s.replace(/^# (.*)$/gm,'<h1>$1</h1>');
+ s=s.replace(/^&gt; (.*)$/gm,'<blockquote>$1</blockquote>');
+ s=s.replace(/^\s*[-*] (.*)$/gm,'<li>$1</li>');
+ s=s.replace(/^\s*\d+\. (.*)$/gm,'<li>$1</li>');
+ s=s.replace(/((?:<li>.*<\/li>\n?)+)/g,'<ul>$1</ul>');
+ s=s.replace(/(^|[\s])(https?:\/\/[^\s<]+)/g,
+ '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>');
+ s=s.replace(/\n/g,'<br>');
+ s=s.replace(/BLOCK(\d+)END/g,(_,i)=>blocks[Number(i)]||'');
+ return s;
+}
+
+function bubble(text,who){
+ const d=document.createElement('div');
+ d.className='bubble '+who;
+ if(who==='bot')d.innerHTML=formatMarkdown(text);
+ else d.textContent=text;
+ chat.appendChild(d);
+ chat.scrollTop=chat.scrollHeight;
+ return d;
+}
+
+function speak(text){
+ if(!voiceOn||!window.speechSynthesis)return;
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang='ur-PK';
+ u.pitch=.85;
+ u.rate=.96;
+ speechSynthesis.speak(u);
+}
+
+async function send(){
+ const q=input.value.trim();
+ if(!q)return;
+ input.value='';
+ bubble(q,'user');
+ history.push({role:'user',content:q});
+ sendBtn.disabled=true;
+ const wait=bubble('جواب تیار کر رہا ہوں…','bot');
+
+ try{
+  const r=await fetch('/api/chat',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({messages:history})
+  });
+  const data=await r.json();
+  if(!r.ok)throw Error(data.error||'سرور سے رابطہ نہیں ہوا');
+  const reply=data.reply||data.message||data.response||'جواب موصول نہیں ہوا۔';
+  wait.innerHTML=formatMarkdown(reply);
+  history.push({role:'assistant',content:reply});
+  speak(reply);
+ }catch(e){
+  wait.textContent='مسئلہ: '+e.message;
+ }finally{
+  sendBtn.disabled=false;
+  input.focus();
+ }
+}
+
+sendBtn.onclick=send;
+input.addEventListener('keydown',e=>{
+ if(e.key==='Enter')send();
+});
+
+document.querySelector('#voice').onclick=()=>{
+ voiceOn=!voiceOn;
+ document.querySelector('#voice').textContent=voiceOn?'🔊 آواز آن':'🔇 آواز بند';
+ if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();
+};
+
+document.querySelector('#clear').onclick=()=>{
+ history=[];
+ chat.innerHTML='';
+ bubble('گفتگو صاف کر دی گئی۔ نیا سوال پوچھو۔','bot');
+};
+
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-document.querySelector('#mic').onclick=()=>{if(!SR){bubble('اس براؤزر میں مائیک سپورٹ نہیں۔ Android Chrome آزماؤ۔','bot');return}let rec=new SR();rec.lang='ur-PK';rec.onresult=e=>{input.value=e.results[0][0].transcript;send()};rec.onerror=()=>bubble('مائیک کی اجازت چیک کرو۔','bot');rec.start()};
-</script></body></html>
+document.querySelector('#mic').onclick=()=>{
+ if(!SR){
+  bubble('اس براؤزر میں مائیک سپورٹ نہیں۔ Android Chrome آزماؤ۔','bot');
+  return;
+ }
+ const rec=new SR();
+ rec.lang='ur-PK';
+ rec.onresult=e=>{
+  input.value=e.results[0][0].transcript;
+  send();
+ };
+ rec.onerror=()=>{
+  bubble('مائیک کی اجازت چیک کرو۔','bot');
+ };
+ rec.start();
+};
+</script>
+</body>
+</html>
